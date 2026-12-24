@@ -112,7 +112,7 @@ function banner() {
   const s = img.w / 1080
   const at = (px, py) => [img.x + px * s, img.y + py * s]
 
-  // Key-top centres of J A L I L in the render, and the heart.
+  // Key-top centres of J A L I L in the render.
   const letterKeys = [
     [318, 176],
     [423, 250],
@@ -120,7 +120,6 @@ function banner() {
     [650, 402],
     [757, 478],
   ].map(([px, py]) => at(px, py))
-  const [hx, hy] = at(880, 400)
 
   // Typing loop: letters appear one by one, hold, then clear.
   const D = 8
@@ -136,8 +135,6 @@ function banner() {
     `.mono{font-family:${MONO}}`,
     `@keyframes blink{50%{opacity:0}}`,
     `.caret{animation:blink 1.05s steps(1) infinite}`,
-    `@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.85}}`,
-    `.heart{animation:pulse 2.6s ease-in-out infinite}`,
     ...t.map((ti, i) => {
       const a = pct(ti)
       return (
@@ -166,7 +163,7 @@ function banner() {
     .map((ch, i) => `<text class="mono l${i}" x="${x0 + i * step}" y="325" font-size="20" fill="#cfc6ff" filter="url(#glow)" opacity="0">${ch}</text>`)
     .join('\n    ')
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Jalil Jabbarli, Software and AI engineer. A 3D keyboard with keys for GitHub, LinkedIn, Resume, the letters J A L I L, Projects, About and Hire Me.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Jalil Jabbarli, Software and AI engineer. A 3D keyboard with keys for GitHub, LinkedIn, Resume, the letters J A L I L, Projects, About, Hire Me and a light/dark switch.">
   <style>
 ${css}
   </style>
@@ -174,7 +171,6 @@ ${css}
     ${DOTS}
     <radialGradient id="warm" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2701b" stop-opacity=".22"/><stop offset="1" stop-color="#f2701b" stop-opacity="0"/></radialGradient>
     <radialGradient id="flash" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e4dcff" stop-opacity=".95"/><stop offset=".55" stop-color="#b3a4ff" stop-opacity=".45"/><stop offset="1" stop-color="#8b7cf6" stop-opacity="0"/></radialGradient>
-    <radialGradient id="red" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff4a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a10" stop-opacity="0"/></radialGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <clipPath id="clip"><rect width="${W}" height="${H}" rx="28"/></clipPath>
   </defs>
@@ -183,7 +179,6 @@ ${css}
     <ellipse cx="890" cy="215" rx="380" ry="230" fill="url(#warm)"/>
     <image x="${img.x}" y="${img.y}" width="${img.w}" height="${img.h}" href="data:image/webp;base64,${kb}"/>
     ${flashes}
-    <circle class="heart" cx="${hx.toFixed(1)}" cy="${(hy + 14).toFixed(1)}" r="42" fill="url(#red)" style="mix-blend-mode:screen"/>
   </g>
 
   <text class="mono" x="64" y="116" font-size="15" letter-spacing="3" fill="#f2701b">HELLO, I’M</text>
